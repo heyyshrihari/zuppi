@@ -1,6 +1,6 @@
 import { mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, normalize, sep } from 'node:path';
 import { SUGGESTED_SHORTCUTS, defaultShortcut, isValidAccelerator, popularUsers, sameShortcut } from '@voice/core';
 import { describe, expect, it, vi } from 'vitest';
 import { resolveBundledFile } from '../src/files';
@@ -11,9 +11,12 @@ import { carbonShortcut, isReservedOnWindows, parseSystemShortcuts } from '../sr
 const DEFAULT_SHORTCUT = defaultShortcut(process.platform);
 
 describe('bundled files', () => {
+  // Windows writes it with backslashes.
+  const root = normalize('/app');
+
   it('serves known files and nothing outside the bundle', () => {
-    expect(resolveBundledFile('/app', 'app://bundle/assets/a.wasm')).toEqual({
-      path: '/app/assets/a.wasm',
+    expect(resolveBundledFile(root, 'app://bundle/assets/a.wasm')).toEqual({
+      path: join(root, 'assets', 'a.wasm'),
       mimeType: 'application/wasm',
     });
     for (const path of [
@@ -26,10 +29,14 @@ describe('bundled files', () => {
       'x.map',
       '',
     ]) {
-      const file = resolveBundledFile('/app', `app://bundle/${path}`);
-      expect(file === null || file.path.startsWith('/app/')).toBe(true);
+      const file = resolveBundledFile(root, `app://bundle/${path}`);
+      expect(file === null || file.path.startsWith(root + sep)).toBe(true);
     }
-    expect(resolveBundledFile('/app', 'app://bundle/..%2fsecret.js')).toBeNull();
+    for (const path of ['..%2fsecret.js', '..%5c..%5csecret.js', 'assets%2f..%2f..%2fsecret.js']) {
+      const file = resolveBundledFile(root, `app://bundle/${path}`);
+      // Elsewhere a backslash is a part of the name, not a way out.
+      expect(file === null || (sep === '/' && path.includes('%5c'))).toBe(true);
+    }
   });
 });
 

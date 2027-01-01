@@ -19,6 +19,8 @@ export default defineConfig({
   outputDir: 'test-results',
   timeout: 60_000,
   forbidOnly: Boolean(process.env.CI),
+  // On GitHub, failures also appear next to the check, where everyone can read them.
+  reporter: process.env.CI ? [['list'], ['github']] : 'list',
   // Recognition keeps one core busy per test; more at once could distort the timing.
   workers: 4,
   webServer: (
