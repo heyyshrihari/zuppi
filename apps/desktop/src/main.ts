@@ -152,7 +152,11 @@ async function start(): Promise<void> {
   });
 
   shortcut.enable();
-  await Promise.all([window.loadURL(pageUrl('index.html')), indicator.load()]);
+  const loaded = window.loadURL(pageUrl('index.html')).catch((error: NodeJS.ErrnoException) => {
+    // Another load, such as a reload, took over. That is no reason to quit.
+    if (error.code !== 'ERR_ABORTED') throw error;
+  });
+  await Promise.all([loaded, indicator.load()]);
 }
 
 if (app.requestSingleInstanceLock()) {

@@ -26,6 +26,8 @@ async function launch(): Promise<void> {
   });
   await expect.poll(() => app.windows().some((window) => window.url().endsWith('index.html'))).toBe(true);
   page = app.windows().find((window) => window.url().endsWith('index.html'))!;
+  // The address is known before the page is there, and reloading too early would interrupt the first load.
+  await page.waitForLoadState();
 }
 
 /** Does what the global shortcut does. The test cannot press keys outside the app. */
