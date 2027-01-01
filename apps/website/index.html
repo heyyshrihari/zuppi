@@ -69,8 +69,8 @@
           </a>
           <nav aria-label="Main">
             <a href="#try">Try it</a>
-            <a class="extra" href="#private">Privacy</a>
-            <a class="extra" href="%REPOSITORY%">GitHub</a>
+            <a class="extra" href="/privacy/">Privacy</a>
+            <a class="extra" href="%REPOSITORY%">Source code</a>
             <a href="#download">Download</a>
           </nav>
         </header>
@@ -310,7 +310,7 @@
           <p class="small">
             English is built in. Other languages are downloaded once. Your text goes to the clipboard of your system,
             which other apps can read.
-            <a href="%REPOSITORY%/blob/main/docs/PRIVACY.md">Everything the app stores and sends</a>
+            <a href="/privacy/">Everything the app stores and sends</a>
           </p>
         </div>
       </section>
@@ -383,7 +383,7 @@
               </div>
               <div>
                 <h3>Curious how it works?</h3>
-                <p>The code is public. <a href="%REPOSITORY%">Read it</a>, improve it, or make it your own.</p>
+                <p>The <a href="%REPOSITORY%">source code</a> is public. Read it, improve it, or make it your own.</p>
               </div>
             </div>
           </div>
@@ -436,7 +436,11 @@
             </details>
             <details>
               <summary>Something does not work. What now?</summary>
-              <p><a href="%REPOSITORY%/issues/new/choose">Tell us on GitHub</a>. Please leave out private text.</p>
+              <p>
+                Check that the right microphone is chosen and that %APP_NAME% may use it. Then quit %APP_NAME% and open
+                it again. If that does not help, you can report the problem where the
+                <a href="%REPOSITORY%">source code</a> is. Please leave out private text.
+              </p>
             </details>
           </div>
         </div>
@@ -498,24 +502,13 @@
             </article>
           </div>
           <p class="small">
-            Only download %APP_NAME% from here or from
-            <a href="%REPOSITORY%/releases/latest">its releases on GitHub</a>, where you also find the checksums.
+            Only download %APP_NAME% from this website. Your browser may name GitHub as the source, because the files
+            are stored there.
           </p>
         </div>
       </section>
     </main>
 
-    <footer class="dark">
-      <div class="wrap">
-        <p class="brand">%APP_NAME%. %TAGLINE%</p>
-        <ul>
-          <li><a href="%REPOSITORY%">Code</a></li>
-          <li><a href="%REPOSITORY%/blob/main/docs/PRIVACY.md">Privacy</a></li>
-          <li><a href="%REPOSITORY%/blob/main/LICENSE">License</a></li>
-          <li><a href="%REPOSITORY%/issues/new/choose">Feedback</a></li>
-        </ul>
-        <p class="small">This page sets no cookies and does not track you.</p>
-      </div>
-    </footer>
+    %FOOTER%
   </body>
 </html>

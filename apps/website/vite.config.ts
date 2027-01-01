@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { type Plugin, defineConfig } from 'vite';
 import branding from '../../packages/core/branding.json' with { type: 'json' };
@@ -18,6 +19,7 @@ const page: Plugin = {
     order: 'pre',
     handler: (html) =>
       html
+        .replace('%FOOTER%', () => readFileSync(resolve(import.meta.dirname, 'footer.html'), 'utf8').trim())
         .replaceAll('%APP_NAME%', escapeHtml(branding.appName))
         .replaceAll('%TAGLINE%', escapeHtml(branding.tagline))
         .replaceAll('%REPOSITORY%', escapeHtml(branding.homepage))
@@ -28,7 +30,7 @@ const page: Plugin = {
   generateBundle() {
     const files = {
       'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`,
-      'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site}/</loc></url>\n</urlset>\n`,
+      'sitemap.xml': `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${site}/</loc></url>\n  <url><loc>${site}/privacy/</loc></url>\n</urlset>\n`,
     };
     for (const [fileName, source] of Object.entries(files)) this.emitFile({ type: 'asset', fileName, source });
   },
@@ -60,7 +62,7 @@ export default defineConfig({
     target: 'es2022',
     assetsInlineLimit: 0,
     rolldownOptions: {
-      input: ['index.html', '404.html'].map((name) => resolve(import.meta.dirname, name)),
+      input: ['index.html', 'privacy/index.html', '404.html'].map((name) => resolve(import.meta.dirname, name)),
     },
   },
 });

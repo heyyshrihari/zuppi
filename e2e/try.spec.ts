@@ -7,7 +7,7 @@ test('visitors can dictate on the website', async ({ page }) => {
   page.on('pageerror', (error) => problems.push(error.message));
   const downloads = await serveModels(page);
   await page.goto('/');
-  await page.getByRole('link', { name: 'Try it' }).click();
+  await page.getByRole('link', { name: 'Try it' }).first().click();
   const app = page.frameLocator('iframe');
   const download = app.getByRole('button', { name: /Download/ });
   await expect(download).toBeVisible();

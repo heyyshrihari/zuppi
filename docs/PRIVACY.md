@@ -16,6 +16,10 @@ There are no accounts, analytics, crash reports or logs of speech or text.
 
 The app only sends requests for its own files (web version) and for the model, to `huggingface.co` and its download hosts `*.hf.co`. The Content Security Policy enforces this list. As with any download, those hosts see the device's IP address.
 
+## The website
+
+The website sets no cookies and has no analytics. Its host, Vercel, and GitHub, which stores the installers, see the visitor's IP address. Its live demo is the web version of the app. The website explains all of this in plain words on `/privacy/` (`apps/website/privacy/index.html`); change both together.
+
 ## Permissions
 
 - **Microphone:** used only between start and stop. A recording ends by itself after 30 minutes, and when the computer goes to sleep or, on macOS and Windows, is locked.

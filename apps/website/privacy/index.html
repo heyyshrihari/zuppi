@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#161719" />
+    <title>Privacy · %APP_NAME%</title>
+    <meta
+      name="description"
+      content="What %APP_NAME% keeps, what it sends and what it never does: your voice is turned into text on your own computer."
+    />
+    <link rel="canonical" href="%SITE%/privacy/" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content="%APP_NAME%" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE%/privacy/" />
+    <meta property="og:title" content="Privacy · %APP_NAME%" />
+    <meta
+      property="og:description"
+      content="Your voice stays on your computer. Here is everything else, in plain words."
+    />
+    <meta property="og:image" content="%SITE%/images/preview.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <div class="dark">
+      <header class="top wrap">
+        <a class="brand" href="/">
+          <svg class="mark" viewBox="0 0 30 24" aria-hidden="true">
+            <path d="M3 10.5v3M9 7v10M15 2v20M21 7v10M27 10.5v3" />
+          </svg>
+          %APP_NAME%
+        </a>
+        <nav aria-label="Main">
+          <a href="/#try">Try it</a>
+          <a class="extra" href="%REPOSITORY%">Source code</a>
+          <a href="/#download">Download</a>
+        </nav>
+      </header>
+    </div>
+
+    <main id="content" class="policy">
+      <div class="dark">
+        <div class="wrap intro">
+          <h1>Your voice stays with <em>you.</em></h1>
+          <p class="lead">
+            %APP_NAME% turns speech into text on your own computer. There is no account and no tracking, and nobody
+            receives what you say. Here is everything else, in plain words.
+          </p>
+        </div>
+      </div>
+
+      <div class="quiet">
+        <div class="wrap">
+          <section>
+            <h2>What the app keeps</h2>
+            <dl>
+              <div>
+                <dt>Your voice</dt>
+                <dd>Only in memory, while you record. It is never saved and never sent.</dd>
+              </div>
+              <div>
+                <dt>Your text</dt>
+                <dd>
+                  Only in memory, until your next recording or until the app closes. It is copied to your clipboard when
+                  you stop. You can turn that off and press Copy yourself.
+                </dd>
+              </div>
+              <div>
+                <dt>Copied texts, on the Mac only</dt>
+                <dd>
+                  The last five texts you copied in any app, in memory until you quit. Texts that other apps mark as
+                  secret, such as passwords from password managers, are not read. You can clear the list or turn it off.
+                </dd>
+              </div>
+              <div>
+                <dt>Languages</dt>
+                <dd>
+                  English is part of the desktop app. Other languages are downloaded once and stay on your computer
+                  until you remove them in the settings.
+                </dd>
+              </div>
+              <div>
+                <dt>Your settings</dt>
+                <dd>Your microphone, languages, shortcuts and theme, saved on your computer.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section>
+            <h2>What goes over the internet</h2>
+            <dl>
+              <div>
+                <dt>The app</dt>
+                <dd>
+                  Only the download of a language, when you add one. It comes from Hugging Face, which sees your IP
+                  address, as with any download. There are no reports about crashes or about how you use the app.
+                </dd>
+              </div>
+              <div>
+                <dt>This website</dt>
+                <dd>
+                  It sets no cookies and has no analytics. Vercel hosts it and sees your IP address, as every web host
+                  does. The installers come from GitHub, which sees it when you download one.
+                </dd>
+              </div>
+              <div>
+                <dt>The live demo</dt>
+                <dd>
+                  It works like the app: your voice stays in your browser. It downloads the speech model from Hugging
+                  Face after you click, and keeps it and your settings in your browser.
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section>
+            <h2>What it may use</h2>
+            <dl>
+              <div>
+                <dt>The microphone</dt>
+                <dd>
+                  Only between start and stop. A recording also ends after 30 minutes, when the computer goes to sleep
+                  and, on Mac and Windows, when you lock it.
+                </dd>
+              </div>
+              <div>
+                <dt>The clipboard</dt>
+                <dd>
+                  To copy your text. The Mac app also reads what you copy for its list of copied texts, unless you turn
+                  the list off. The live demo never reads your clipboard.
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section>
+            <h2>What we cannot control</h2>
+            <p>
+              Other apps can read your clipboard. A clipboard manager or Apple’s Universal Clipboard may also save your
+              text or send it to your other devices. Be careful with text that must stay secret.
+            </p>
+          </section>
+
+          <section>
+            <h2>See for yourself</h2>
+            <p>
+              Turn off the internet and keep talking: %APP_NAME% still works. And every line of the
+              <a href="%REPOSITORY%">source code</a> is public.
+            </p>
+            <p class="small">Last changed on <time datetime="2027-01-01">1 January 2027</time>.</p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    %FOOTER%
+  </body>
+</html>

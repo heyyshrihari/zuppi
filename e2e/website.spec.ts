@@ -122,6 +122,33 @@ test('the recording can be paused, and rests out of sight', async ({ page }) => 
   await expect.poll(isPaused).toBe(false);
 });
 
+test('explains privacy on a page of its own, and leaves the website only for the source code', async ({ page }) => {
+  const problems: string[] = [];
+  page.on('console', (message) => message.type() === 'error' && problems.push(message.text()));
+  const repository = 'https://github.com/heyyshrihari/zuppi';
+  const outside = () =>
+    page
+      .locator('a[href^="http"]')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href')!))
+      .then((links) => new Set(links.filter((link) => !link.includes('/releases/latest/download/'))));
+  await page.goto('/');
+  // Besides the code: the study behind a number, and Apple's own explanation.
+  expect(await outside()).toEqual(
+    new Set(['https://arxiv.org/abs/1608.07323', repository, 'https://support.apple.com/102445']),
+  );
+  await page.locator('footer').getByRole('link', { name: 'Privacy' }).click();
+  await expect(page).toHaveURL('/privacy/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your voice stays with you.');
+  expect(await outside()).toEqual(new Set([repository]));
+  for (const width of [360, 820, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  }
+  await page.locator('footer').getByRole('link', { name: 'Download' }).click();
+  await expect(page.locator('#download')).toBeInViewport();
+  expect(problems).toEqual([]);
+});
+
 test('the visitor can type against the voice', async ({ page }) => {
   await page.goto('/');
   const field = page.getByRole('textbox');
