@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>%APP_NAME%</title>
+  </head>
+  <body>
+    <div id="indicator" role="status" data-state="idle">
+      <span id="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+      <svg class="warning" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 4 3 19.5h18zM12 10v4M12 16.8v.1" />
+      </svg>
+      <span id="label"></span><time id="elapsed"></time>
+    </div>
+    <script type="module" src="/src/indicator.ts"></script>
+  </body>
+</html>

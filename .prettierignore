@@ -1,0 +1,12 @@
+pnpm-lock.yaml
+packages/asr/wasm/
+rust/
+dist/
+release/
+target/
+.fixtures/
+.models/
+test-results/
+playwright-report/
+zuppi_claude_code_implementation_prompt.md
+HANDOFF.md

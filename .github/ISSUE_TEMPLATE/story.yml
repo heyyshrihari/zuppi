@@ -1,0 +1,39 @@
+name: Share your experience
+description: Tell us how you use the app. With your permission, we show it on the website.
+title: 'Experience: '
+labels: [experience]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Good or bad, every experience helps. This page is public, also if you do not allow us to quote it.
+  - type: textarea
+    id: story
+    attributes:
+      label: How do you use it, and what has it changed for you?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should be better?
+  - type: dropdown
+    id: permission
+    attributes:
+      label: May we quote this on the website and in the README?
+      options:
+        - 'No'
+        - Yes, with my GitHub name
+        - Yes, with the name below
+        - Yes, without a name
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name to show
+      description: Optional. For example "Asha, teacher".
+  - type: markdown
+    attributes:
+      value: |
+        We may shorten a quote but never change its meaning. To have it removed at any time, comment here.

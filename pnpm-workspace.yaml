@@ -1,0 +1,8 @@
+packages:
+  - apps/*
+  - packages/*
+onlyBuiltDependencies:
+  - esbuild
+ignoredBuiltDependencies:
+  # Only builds Windows installers.
+  - electron-winstaller

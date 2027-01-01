@@ -1,0 +1,45 @@
+# Installed packages and build results
+node_modules/
+dist/
+release/
+target/
+*.tsbuildinfo
+*.tgz
+
+# Downloaded speech models and test results
+.fixtures/
+.models/
+test-results/
+playwright-report/
+blob-report/
+coverage/
+
+# Secrets and signing certificates: never publish these
+.env*
+!.env.example
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.cer
+*.certSigningRequest
+*.mobileprovision
+*.provisionprofile
+
+# Logs
+*.log
+.pnpm-debug.log*
+
+# Systems and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+.claude/
+
+# Local working notes, not part of the project
+HANDOFF.md
+zuppi_claude_code_implementation_prompt.md

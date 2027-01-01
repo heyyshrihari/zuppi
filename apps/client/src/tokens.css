@@ -1,0 +1,80 @@
+/* Design tokens. See docs/DESIGN.md. Every color has a light and a dark value, chosen separately. */
+:root {
+  color-scheme: light dark;
+
+  /* Surfaces */
+  --canvas: light-dark(#fbfbfc, #161719);
+  --raised: light-dark(#ffffff, #222427);
+  --sunken: light-dark(#eeeff2, #0f1011);
+  --fill: light-dark(#17181b0f, #f2f3f514);
+  --fill-strong: light-dark(#17181b1c, #f2f3f524);
+  --line: light-dark(#d9dbe0, #35383d);
+  --scrim: light-dark(#17181b38, #00000080);
+
+  /* Over the material of the system. Nearly opaque, so that the contrast does not depend on the wallpaper. */
+  --window: light-dark(#fbfbfcc7, #161719b8);
+  --panel: light-dark(#f6f6f8, #1c1d20);
+  --edge: light-dark(#ffffffb3, #ffffff1f);
+
+  /* Text */
+  --ink: light-dark(#17181b, #f2f3f5);
+  --ink-soft: light-dark(#5a5d65, #a5a8b0);
+  --on-ink: light-dark(#ffffff, #17181b);
+
+  /* Status: red is a live microphone, green is copied, amber needs attention. Nothing else uses them. */
+  --live: light-dark(#d6271c, #ff5a4f);
+  --on-live: light-dark(#ffffff, #2b0503);
+  --done: light-dark(#13743f, #52cf8d);
+  --warn: light-dark(#8a5200, #f2b544);
+
+  /* The user's own accent color, kept dark or light enough to be seen. */
+  --system-accent: #0a72e8;
+  --accent: light-dark(
+    oklch(from var(--system-accent) min(l, 0.58) c h),
+    oklch(from var(--system-accent) max(l, 0.68) c h)
+  );
+
+  --text-caption: 500 11px/14px var(--font);
+  --text-label: 12px/16px var(--font);
+  --text-body: 13px/18px var(--font);
+  --text-title: 600 15px/20px var(--font);
+  --text-words-long: 17px/27px var(--font);
+  --text-words: 22px/32px var(--font);
+  --text-headline: 650 28px/34px var(--font);
+  --text-brand: 700 44px/48px var(--font);
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  --radius-control: 6px;
+  --radius-group: 12px;
+  --radius-sheet: 22px;
+  --radius-full: 999px;
+
+  --shadow-knob: 0 1px 2px #0000002e;
+  --shadow-sheet: 0 0 0 1px light-dark(#17181b14, #ffffff1a), 0 16px 48px light-dark(#17181b33, #000000a6);
+
+  /* Material's fast spring (damping 0.9, stiffness 1400). */
+  --spring: 180ms linear(0, 0.111, 0.321, 0.527, 0.693, 0.812, 0.892, 0.942, 0.971, 0.988, 1);
+  --fade: 150ms ease-out;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+@media (prefers-contrast: more) {
+  :root {
+    --line: light-dark(#6f727a, #8d9098);
+    --ink: light-dark(#000000, #ffffff);
+    --ink-soft: light-dark(#36383d, #d3d5da);
+    --fill: light-dark(#17181b1f, #f2f3f52e);
+  }
+}
