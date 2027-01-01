@@ -11,8 +11,8 @@ Last updated: 1 January 2027. The Mac app and the web version are complete, with
 | Check                                                     | Result                                                                                                     |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `pnpm typecheck`, `pnpm lint`, `cargo clippy -D warnings` | clean                                                                                                      |
-| `pnpm test`                                               | 213 passed, including the real models for English, Hindi, Telugu and Spanish                               |
-| `pnpm test:e2e`                                           | 29 passed: 14 Chromium, 1 Firefox, 1 WebKit, 12 Electron                                                   |
+| `pnpm test`                                               | 224 passed, including the real models for English, Hindi, Telugu and Spanish                               |
+| `pnpm test:e2e`                                           | 35 passed: 20 Chromium, 1 Firefox, 1 WebKit, 13 Electron                                                   |
 | Packaged app with its sandbox on                          | starts, loads the model, registers the shortcut, records, reads the clipboard history                      |
 | Linux (Debian 12, ARM, X11)                               | unit and desktop tests passed; also dictated with the real system-wide shortcut pressed by another program |
 | Installers                                                | the Windows installer and the Linux AppImage build; neither has been run                                   |

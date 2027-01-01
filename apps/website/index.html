@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ff5a4f" />
+    <title>%APP_NAME%: Private voice dictation for Mac, Windows and Linux</title>
+    <meta
+      name="description"
+      content="%APP_NAME% turns your speech into text on your own computer. Speak, then paste into any app. Free, open source, and it works offline."
+    />
+    <link rel="canonical" href="%SITE%/" />
+    <meta name="robots" content="max-image-preview:large" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/icon-96.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:site_name" content="%APP_NAME%" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%SITE%/" />
+    <meta property="og:title" content="%APP_NAME%. %TAGLINE%" />
+    <meta
+      property="og:description"
+      content="Speak, then paste the text into any app. Your voice stays on your computer."
+    />
+    <meta property="og:image" content="%SITE%/images/preview.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="%TAGLINE% A spoken sentence runs as sound waves into the %APP_NAME% app and becomes text."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebSite", "name": "%APP_NAME%", "url": "%SITE%/" },
+          {
+            "@type": "SoftwareApplication",
+            "name": "%APP_NAME%",
+            "url": "%SITE%/",
+            "image": "%SITE%/images/preview.png",
+            "description": "Private voice dictation that turns speech into text on your own computer.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "macOS 13 or newer, Windows 10 or newer, Linux",
+            "license": "https://www.apache.org/licenses/LICENSE-2.0",
+            "sameAs": "%REPOSITORY%",
+            "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" }
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+
+    <main id="content">
+      <section class="hero live" id="demo" data-state="copied">
+        <header class="top wrap">
+          <a class="brand" href="/">
+            <svg class="mark" viewBox="0 0 30 24" aria-hidden="true">
+              <path d="M3 10.5v3M9 7v10M15 2v20M21 7v10M27 10.5v3" />
+            </svg>
+            %APP_NAME%
+          </a>
+          <nav aria-label="Main">
+            <a href="#try">Try it</a>
+            <a class="extra" href="#private">Privacy</a>
+            <a class="extra" href="%REPOSITORY%">GitHub</a>
+            <a href="#download">Download</a>
+          </nav>
+        </header>
+
+        <div class="stage wrap">
+          <h1 aria-label="%TAGLINE%">
+            <span aria-hidden="true"
+              ><span class="line">Just <br /><em>Don’t</em></span> <span class="line">Type.</span></span
+            >
+          </h1>
+          <div class="pitch">
+            <p class="lead">Speak, then paste the text into any app. Your voice stays on your computer.</p>
+            <a id="main-download" class="button" href="#download">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />
+              </svg>
+              <span id="main-label">Download</span>
+            </a>
+            <p class="note">
+              <span id="main-note">For Mac, Windows and Linux</span>
+              <a id="others" href="#download" hidden>Other systems</a>
+            </p>
+          </div>
+
+          <canvas class="voice" aria-hidden="true"></canvas>
+          <figure class="app">
+            <video
+              width="960"
+              height="1200"
+              muted
+              playsinline
+              loop
+              preload="metadata"
+              poster="/media/dictation-mac.webp"
+              aria-label="%APP_NAME% turning spoken sentences in six languages into text, one after the other"
+            >
+              <source src="/media/dictation-mac.webm" type="video/webm" />
+              <source src="/media/dictation-mac.mp4" type="video/mp4" />
+            </video>
+          </figure>
+
+          <div class="under">
+            <button type="button" id="play" aria-label="Play">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path class="to-pause" d="M8 5v14M16 5v14" />
+                <path class="to-play" d="M8 5l11 7-11 7z" />
+              </svg>
+            </button>
+            <div class="tongues" role="group" aria-label="Language of the recording">
+              <button type="button" aria-pressed="true">English</button>
+              <button type="button" aria-pressed="false" lang="hi">हिन्दी</button>
+              <button type="button" aria-pressed="false" lang="te">తెలుగు</button>
+              <button type="button" aria-pressed="false" lang="es">Español</button>
+              <button type="button" aria-pressed="false" lang="it">Italiano</button>
+              <button type="button" aria-pressed="false" lang="pt">Português</button>
+            </div>
+            <p class="truth">The real app, in real time. The speakers are computer voices.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="live-app dark" id="try">
+        <div class="wrap">
+          <h2>Now <em>you.</em></h2>
+          <div class="about">
+            <p class="lead">
+              This is %APP_NAME% itself, running in your browser. Say something, then paste it wherever you like.
+            </p>
+            <p class="small">
+              The speech model comes from Hugging Face. The app for your computer has English built in, and a shortcut
+              that works everywhere. Made for computers; some phones may not manage it.
+            </p>
+          </div>
+          <iframe
+            src="/try/index.html"
+            title="%APP_NAME% in your browser"
+            loading="lazy"
+            allow="microphone; clipboard-write"
+          ></iframe>
+        </div>
+      </section>
+
+      <section class="race quiet" id="race">
+        <div class="wrap">
+          <h2>
+            <span class="line">Type it.</span> <span class="line">One last <em>time.</em></span>
+          </h2>
+          <div class="try">
+            <label for="typed">
+              <span class="ask">How long does this take you by hand?</span>
+              <span class="sentence"
+                >Could you book a table for six on Saturday evening, somewhere quiet, close to the station?</span
+              >
+            </label>
+            <textarea
+              id="typed"
+              rows="3"
+              placeholder="Start typing. The clock starts with you."
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+            ></textarea>
+          </div>
+          <dl class="clocks">
+            <div class="by-voice">
+              <dt>Voice</dt>
+              <dd><i></i><output>5.7 s</output></dd>
+            </div>
+            <div class="by-hand">
+              <dt>You</dt>
+              <dd><i></i><output>0.0 s</output></dd>
+            </div>
+          </dl>
+          <p class="verdict" role="status"></p>
+          <p class="small">
+            What you type stays on this page. Voice: the time a computer voice took to say this sentence at an ordinary
+            speed. In a
+            <a href="https://arxiv.org/abs/1608.07323">study of short messages on phones</a>, people reached 52 words a
+            minute by typing and 153 by speaking. It did not test %APP_NAME%.
+          </p>
+        </div>
+      </section>
+
+      <section class="anywhere done" id="anywhere">
+        <div class="wrap">
+          <h2>
+            <span class="line">Say anything.</span> <span class="line">Put it <br /><em>anywhere.</em></span>
+          </h2>
+          <fieldset class="apps">
+            <legend>Choose where you write</legend>
+            <label><input type="radio" name="app" value="slack" checked /><span>Slack</span></label>
+            <label><input type="radio" name="app" value="teams" /><span>Teams</span></label>
+            <label><input type="radio" name="app" value="whatsapp" /><span>WhatsApp</span></label>
+            <label><input type="radio" name="app" value="email" /><span>Email</span></label>
+            <label><input type="radio" name="app" value="chatgpt" /><span>ChatGPT</span></label>
+          </fieldset>
+          <div class="scenes">
+            <div class="scene slack">
+              <p class="where"># website</p>
+              <div class="before">
+                <b class="face">M</b>
+                <p><strong>Maya</strong> <small>11:20</small><br />Does anyone know why the login page is so slow?</p>
+              </div>
+              <div class="field">
+                <p class="pasted">
+                  The login page is slow because we load the full user profile on every request. I suggest we keep it in
+                  memory for five minutes, and load the activity list only when someone opens it, I can have a pull
+                  request ready this afternoon.
+                </p>
+              </div>
+            </div>
+            <div class="scene teams">
+              <p class="where">Mobile release <small>Chat</small></p>
+              <div class="before">
+                <b class="face">D</b>
+                <p><strong>Daniel</strong> <small>14:02</small><br />Where are we with the release?</p>
+              </div>
+              <div class="field">
+                <p class="pasted">
+                  Quick update on the mobile release: the design review is done and all the open comments are closed.
+                  Testing starts on Monday, and we are still on track for the 15th. The only risk is the payment page,
+                  so I need a decision from the finance team by Thursday.
+                </p>
+              </div>
+            </div>
+            <div class="scene whatsapp">
+              <p class="where"><b class="face">A</b> Anna</p>
+              <div class="before"><p>Guess whose birthday it is today.</p></div>
+              <div class="field">
+                <p class="pasted">
+                  Happy birthday! I hope you have a wonderful day. Let’s have dinner this weekend. I’ll bring the cake.
+                </p>
+              </div>
+            </div>
+            <div class="scene email">
+              <p class="where">New message</p>
+              <p class="row"><small>To</small> Priya</p>
+              <p class="row"><small>Subject</small> Our proposal</p>
+              <div class="field">
+                <p class="pasted">
+                  Hi, Priya, thank you for taking the time to meet us yesterday, I have attached the proposal with the
+                  changes we discussed. Could you share your feedback by Wednesday, so we can start next week? Best
+                  Regards, Arjun.
+                </p>
+              </div>
+            </div>
+            <div class="scene chatgpt">
+              <p class="where">New chat</p>
+              <div class="field">
+                <p class="pasted">
+                  Act as a travel planner, I have four days in Italy with my parents, who don’t like long drives,
+                  suggest a relaxed plan with one day by the sea, good vegetarian food, and no more than two hours in
+                  the car on any day. Ask me questions before you start.
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="after">
+            %APP_NAME% puts the text on your clipboard. You paste it where you already write, and you decide when to
+            send it. No plug-ins, nothing to connect.
+          </p>
+          <p class="small">
+            The texts are real results of %APP_NAME%, spoken by a computer voice. The apps are simplified drawings.
+            %APP_NAME% is not affiliated with any of them.
+          </p>
+        </div>
+      </section>
+
+      <section class="private dark" id="private">
+        <div class="wrap">
+          <h2>
+            <span class="line">Turn off the Wi-Fi.</span> <span class="line">Keep <em>talking.</em></span>
+          </h2>
+          <p class="lead">
+            Many dictation services send what you say to their servers. %APP_NAME% turns speech into text on your own
+            computer, so it works without a connection. Try it.
+          </p>
+          <dl class="ledger">
+            <div>
+              <dt>Your voice, uploaded</dt>
+              <dd>Never</dd>
+            </div>
+            <div>
+              <dt>Your voice, saved</dt>
+              <dd>Never</dd>
+            </div>
+            <div>
+              <dt>An account</dt>
+              <dd>None</dd>
+            </div>
+            <div>
+              <dt>Tracking</dt>
+              <dd>None</dd>
+            </div>
+          </dl>
+          <p class="small">
+            English is built in. Other languages are downloaded once. Your text goes to the clipboard of your system,
+            which other apps can read.
+            <a href="%REPOSITORY%/blob/main/docs/PRIVACY.md">Everything the app stores and sends</a>
+          </p>
+        </div>
+      </section>
+
+      <section class="calm quiet" id="features">
+        <div class="wrap">
+          <h2>
+            <span class="line">Out of your</span> <span class="line"><em>way.</em></span>
+          </h2>
+          <div class="shortcut">
+            <p class="big-keys on-mac" role="img" aria-label="Option and D"><kbd>⌥</kbd><kbd>D</kbd></p>
+            <p class="big-keys on-pc" role="img" aria-label="Control, Shift and Space">
+              <kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Space</kbd>
+            </p>
+            <div>
+              <p>
+                <strong>One shortcut starts it. The same one stops it.</strong> It works in every app, and you can
+                change it to any keys you like.
+              </p>
+              <img
+                src="/images/listening.webp"
+                width="600"
+                height="236"
+                loading="lazy"
+                alt="The small sign %APP_NAME% shows while it listens, with the time"
+              />
+              <p>With its window closed, this is all you see while you speak.</p>
+            </div>
+          </div>
+        </div>
+        <div class="window">
+          <div class="wrap">
+            <div class="shots">
+              <img
+                class="on-mac"
+                src="/images/copied-text.webp"
+                width="960"
+                height="1200"
+                loading="lazy"
+                alt="%APP_NAME% on a Mac, with the five most recent copied texts and the time of each"
+              />
+              <img
+                class="on-windows"
+                src="/images/guide-windows.webp"
+                width="960"
+                height="1200"
+                loading="lazy"
+                alt="The guide of %APP_NAME% on Windows: speak, stop and paste, each with its keys"
+              />
+              <img
+                class="on-linux"
+                src="/images/guide-linux.webp"
+                width="960"
+                height="1200"
+                loading="lazy"
+                alt="The guide of %APP_NAME% on Linux: speak, stop and paste, each with its keys"
+              />
+            </div>
+            <div class="beside">
+              <div class="on-mac">
+                <h3>Copied something over?</h3>
+                <p>
+                  On a Mac, your 5 most recent copies are still there. Kept in memory only, until you quit. You can turn
+                  it off.
+                </p>
+              </div>
+              <div class="on-pc">
+                <h3>Your keys, your choice</h3>
+                <p>Change the keys to start and stop right in the guide. It is always one click away.</p>
+              </div>
+              <div>
+                <h3>Curious how it works?</h3>
+                <p>The code is public. <a href="%REPOSITORY%">Read it</a>, improve it, or make it your own.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="wrap languages">
+          <h3>Speak one of six languages</h3>
+          <ul>
+            <li>English</li>
+            <li lang="hi">हिन्दी</li>
+            <li lang="te">తెలుగు</li>
+            <li lang="es">Español</li>
+            <li lang="it">Italiano</li>
+            <li lang="pt">Português</li>
+          </ul>
+          <p class="small" id="language-names">English, Hindi, Telugu, Spanish, Italian and Portuguese.</p>
+        </div>
+      </section>
+
+      <section class="questions quiet">
+        <div class="wrap">
+          <h2>Good questions</h2>
+          <div>
+            <details>
+              <summary>What is %APP_NAME%?</summary>
+              <p>
+                A free voice dictation app for Mac, Windows and Linux. It turns speech into text on your own computer
+                and copies it, so that you can paste it into any app.
+              </p>
+            </details>
+            <details>
+              <summary>Is it really free?</summary>
+              <p>Yes. There is no paid version, no trial and no ads. The code is under the Apache License 2.0.</p>
+            </details>
+            <details>
+              <summary>How accurate is it?</summary>
+              <p>
+                It is best with clear speech and a microphone close to you. In our test with recordings of real people,
+                4 of 100 words were wrong in clear English, 13 in Hindi and 27 in Telugu. Spanish, Italian and
+                Portuguese are not measured yet. Accents and noise can lead to mistakes, so read important texts before
+                you send them.
+              </p>
+            </details>
+            <details>
+              <summary>Does it paste by itself?</summary>
+              <p>No. It puts the text on your clipboard, and you decide where it goes.</p>
+            </details>
+            <details>
+              <summary>Is there a version for phones?</summary>
+              <p>No, %APP_NAME% is made for computers.</p>
+            </details>
+            <details>
+              <summary>Something does not work. What now?</summary>
+              <p><a href="%REPOSITORY%/issues/new/choose">Tell us on GitHub</a>. Please leave out private text.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="download live" id="download">
+        <div class="wrap">
+          <h2>
+            <span class="line">Your turn</span> <span class="line">to <em>talk.</em></span>
+          </h2>
+          <div class="systems">
+            <article id="mac">
+              <h3>Mac</h3>
+              <p class="needs">macOS 13 or newer · 256 MB</p>
+              <a class="button" href="%FILES%-mac.dmg">Download .dmg</a>
+              <details class="first">
+                <summary>The first time</summary>
+                <ol>
+                  <li>Open the file and drag %APP_NAME% to Applications.</li>
+                  <li>Open %APP_NAME%. macOS says it cannot check the app. Click <b>Done</b>.</li>
+                  <li>
+                    In <b>System Settings → Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>, then
+                    confirm.
+                  </li>
+                </ol>
+                <p class="soft">
+                  macOS asks because %APP_NAME% is not registered with Apple yet.
+                  <a href="https://support.apple.com/102445">What Apple says about this</a>
+                </p>
+              </details>
+            </article>
+            <article id="windows">
+              <h3>Windows</h3>
+              <p class="needs">Windows 10 or newer · 148 MB</p>
+              <a class="button" href="%FILES%-win.exe">Download .exe</a>
+              <details class="first">
+                <summary>The first time</summary>
+                <ol>
+                  <li>Open the file.</li>
+                  <li>If Windows shows “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>.</li>
+                </ol>
+                <p class="soft">Windows warns about apps that are new and not signed yet.</p>
+              </details>
+            </article>
+            <article id="linux">
+              <h3>Linux</h3>
+              <p class="needs">64-bit Intel or AMD · 134 MB</p>
+              <a class="button" href="%FILES%-linux.deb">Download .deb</a>
+              <a class="second" href="%FILES%-linux.AppImage">Download .AppImage</a>
+              <details class="first">
+                <summary>The first time</summary>
+                <ol>
+                  <li>Ubuntu, Debian or Mint: open the <b>.deb</b> file and install it.</li>
+                  <li>
+                    Others: take the <b>.AppImage</b>, allow it to run as a program in its properties, and open it.
+                  </li>
+                </ol>
+              </details>
+            </article>
+          </div>
+          <p class="small">
+            Only download %APP_NAME% from here or from
+            <a href="%REPOSITORY%/releases/latest">its releases on GitHub</a>, where you also find the checksums.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="dark">
+      <div class="wrap">
+        <p class="brand">%APP_NAME%. %TAGLINE%</p>
+        <ul>
+          <li><a href="%REPOSITORY%">Code</a></li>
+          <li><a href="%REPOSITORY%/blob/main/docs/PRIVACY.md">Privacy</a></li>
+          <li><a href="%REPOSITORY%/blob/main/LICENSE">License</a></li>
+          <li><a href="%REPOSITORY%/issues/new/choose">Feedback</a></li>
+        </ul>
+        <p class="small">This page sets no cookies and does not track you.</p>
+      </div>
+    </footer>
+  </body>
+</html>

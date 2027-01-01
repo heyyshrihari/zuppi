@@ -1,14 +1,12 @@
-// Generates synthetic speech for the tests with the macOS `say` command. The files stay out of version control.
+// Prepares the speech for the tests. The files stay out of version control.
+// The fake microphone needs no more than Node, so that the desktop tests run on every system. The other sentences come
+// from the macOS `say` command; tests that need them are skipped elsewhere.
 import { execFile } from 'node:child_process';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 
-if (process.platform !== 'darwin') {
-  console.error('Speech fixtures need macOS (`say`).');
-  process.exit(1);
-}
 const out = join(dirname(fileURLToPath(import.meta.url)), '../.fixtures');
 const FIXTURES = [
   { name: 'short', rate: 48000, text: 'Please send the updated project report to the marketing team before Friday.' },
@@ -48,15 +46,29 @@ const FIXTURES = [
     voice: 'Lekha',
     text: '[[slnc 700]] आज मौसम बहुत अच्छा है, चलो बाहर घूमने चलते हैं। [[slnc 30000]]',
   },
-  // For the browser's fake microphone, which plays the file in a loop: speech, then a long silence.
-  {
-    name: 'microphone',
-    rate: 48000,
-    text: '[[slnc 700]] Please send the updated project report to the marketing team before Friday. [[slnc 30000]]',
-  },
 ];
 
 await mkdir(out, { recursive: true });
+
+/** The browser plays the file in a loop: a short silence, the sentence, then a long silence. */
+async function makeMicrophone() {
+  const HEADER = 44;
+  // 16-bit mono. Made with the voice "ljspeech" of Piper, which was trained on recordings in the public domain.
+  const wav = await readFile(join(out, '../e2e/speech/report.wav'));
+  const rate = wav.readUInt32LE(24);
+  const silence = (seconds) => Buffer.alloc(2 * Math.round(rate * seconds));
+  const sound = Buffer.concat([silence(0.7), wav.subarray(HEADER), silence(30)]);
+  const header = Buffer.from(wav.subarray(0, HEADER));
+  header.writeUInt32LE(HEADER - 8 + sound.length, 4);
+  header.writeUInt32LE(sound.length, 40);
+  await writeFile(join(out, 'microphone.wav'), Buffer.concat([header, sound]));
+}
+await makeMicrophone();
+
+if (process.platform !== 'darwin') {
+  console.log('Wrote the fake microphone. The other sentences need macOS.');
+  process.exit();
+}
 const run = promisify(execFile);
 await Promise.all(
   FIXTURES.map(({ name, rate, args = [], voice = 'Samantha', text }) =>

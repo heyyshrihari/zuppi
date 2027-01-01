@@ -21,6 +21,10 @@ MIT License or Apache License 2.0. Copyright (c) 2014 Alex Crichton.
 
 MIT License. Copyright (c) Electron contributors, Copyright (c) 2013-2020 GitHub Inc. Electron's own license and those of Chromium's components ship inside the application package.
 
+## Archivo (website only)
+
+Copyright 2020 The Archivo Project Authors (<https://github.com/Omnibus-Type/Archivo>). SIL Open Font License 1.1, shipped as `/fonts/LICENSE.txt`. Reduced to the characters and weights the page uses.
+
 ## Silero VAD (contained in the desktop app, downloaded by the web version)
 
 ```text

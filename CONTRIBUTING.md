@@ -26,7 +26,7 @@ pnpm lint            # `pnpm format` fixes the formatting
 pnpm test
 ```
 
-`pnpm test` runs the real speech engine. It downloads the models (about 110 MB) the first time. The tests with speech need audio files that `pnpm fixtures` generates with the voices of macOS; without them they are skipped.
+`pnpm test` runs the real speech engine. It downloads the models (about 110 MB) the first time. `pnpm fixtures` prepares the speech: the fake microphone for the browser and desktop tests works on every system, the other sentences need the voices of macOS; without them they are skipped.
 
 ### End-to-end tests
 

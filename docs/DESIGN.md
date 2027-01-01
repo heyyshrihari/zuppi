@@ -205,3 +205,18 @@ The cost of ⌥ D: it can no longer type "∂", and terminals that treat ⌥ as 
 - **Copied text (macOS):** a sheet like Settings, opened with the clipboard icon or ⌘ Y. The line under the title says that the five most recent are kept. Each row shows two lines of text, when it was copied and a copy icon, because a click copies it. The number keys work too, but are explained in the guide: numbers in the list looked like a ranking. Green marks the entry that is on the clipboard, the same meaning as everywhere else. The first entry has the focus, not the Clear button. The menu bar offers the same list. See [CLIPBOARD_HISTORY.md](CLIPBOARD_HISTORY.md).
 - **Floating indicator:** five bars that follow the voice, then a check mark. It follows the theme and leaves after 1.6 seconds.
 - **App icon:** the same five bars in the new colors.
+
+## 12. The website
+
+The page should be recognizable without its logo, and be understood in five seconds: speaking instead of typing.
+
+- **Intonation.** One typeface, Archivo, does everything. Words are narrow, and the one that would be stressed when spoken is wide: "Just **Don't** Type." Each heading has one loud word, always at the end of its line, so that nothing moves when it gets louder. The same rule marks the chosen app and the visitor's own system.
+- **Four grounds, all from the app.** Red while it listens, green when the text is copied, dark and light for everything quiet. No other colors, gradients or decoration. Text is always dark on red and green (at least 5.8:1).
+- **The voice runs into the app.** The bars in the hero are the measured loudness of the sentence in the recording. They meet the app at the height of its own line, disappear under it, and come out as text.
+- **Only real pictures of the app.** The recording shows the real interface with the real speech engine, in real time: one sentence in each language, with two seconds to read it. Only sentences that the app gets right are shown; the FAQ names the error rates. The speakers are computer voices, and the page says so. Drawings of other apps are labeled as drawings.
+- **No text twice.** The recording, the race and every app have a text of their own. The ones in the apps are unedited results of the app.
+- **The real app, live.** Under "Now you." the browser version runs in a frame. It loads when it comes near the screen, and downloads the speech model only when the visitor asks for it.
+- **A demonstration instead of a claim.** Visitors type the sentence against the time it took to say it. The result is honest when they are faster. Nothing they type is stored or sent.
+- **Motion has a reason.** The recording repeats, can be paused, and rests while it is out of sight. Headings get loud once. With reduced motion, everything shows its final state.
+
+Rejected: cards in three columns, gradients, glass, floating shapes, scroll effects that take over the page, and logos of other companies.

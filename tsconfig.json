@@ -20,13 +20,5 @@
     "allowImportingTsExtensions": true,
     "noEmit": true
   },
-  "include": [
-    "packages/*/src",
-    "packages/*/test",
-    "apps/*/src",
-    "apps/*/test",
-    "apps/client/vite.config.ts",
-    "e2e",
-    "*.ts"
-  ]
+  "include": ["packages/*/src", "packages/*/test", "apps/*/src", "apps/*/test", "apps/*/vite.config.ts", "e2e", "*.ts"]
 }

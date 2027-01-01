@@ -2,8 +2,8 @@ import { join } from 'node:path';
 import { defineConfig } from '@playwright/test';
 
 /** Chromium with a microphone that plays a file. */
-const withMicrophone = (file: string) => ({
-  baseURL: 'http://localhost:4173',
+const withMicrophone = (file: string, port = 4173) => ({
+  baseURL: `http://localhost:${port}`,
   permissions: ['microphone', 'clipboard-read', 'clipboard-write'],
   launchOptions: {
     args: [
@@ -21,11 +21,16 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   // Recognition keeps one core busy per test; more at once could distort the timing.
   workers: 4,
-  webServer: {
-    command: 'pnpm --filter @voice/client preview',
-    url: 'http://localhost:4173',
+  webServer: (
+    [
+      ['client', 4173],
+      ['website', 4174],
+    ] as const
+  ).map(([name, port]) => ({
+    command: `pnpm --filter @voice/${name} preview`,
+    url: `http://localhost:${port}`,
     reuseExistingServer: false,
-  },
+  })),
   projects: [
     {
       name: 'web',
@@ -44,6 +49,13 @@ export default defineConfig({
       testMatch: 'compat.spec.ts',
       use: { baseURL: 'http://localhost:4173', browserName },
     })),
+    {
+      name: 'website',
+      fullyParallel: true,
+      testMatch: 'website.spec.ts',
+      use: { baseURL: 'http://localhost:4174' },
+    },
+    { name: 'try', testMatch: 'try.spec.ts', use: withMicrophone('microphone.wav', 4174) },
     { name: 'desktop', testMatch: 'desktop.spec.ts' },
   ],
 });

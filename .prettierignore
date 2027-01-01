@@ -10,3 +10,4 @@ test-results/
 playwright-report/
 zuppi_claude_code_implementation_prompt.md
 HANDOFF.md
+launch/

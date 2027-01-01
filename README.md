@@ -72,6 +72,10 @@ While it is listening, the app keeps the screen on. If you close the lid or lock
 
 **If the microphone does not work,** turn the app on in System Settings → Privacy & Security → Microphone, then reopen it.
 
+## Work on the website
+
+`pnpm dev:site` shows the download page (`apps/website`) at <http://localhost:5174>. Pushing to `main` publishes it; see [Maintaining](docs/MAINTAINING.md#website).
+
 ## Try the web version
 
 ```sh

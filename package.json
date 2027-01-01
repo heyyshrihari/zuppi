@@ -10,8 +10,10 @@
   },
   "scripts": {
     "dev:web": "pnpm --filter @voice/client dev",
+    "dev:site": "pnpm --filter @voice/website dev",
     "dev:desktop": "pnpm --filter @voice/desktop dev",
     "build:web": "pnpm --filter @voice/client build",
+    "build:site": "pnpm --filter @voice/website build && pnpm --filter @voice/client exec vite build --base=/try/ --outDir=../website/dist/try --emptyOutDir",
     "build:desktop": "pnpm build:web && pnpm --filter @voice/desktop package",
     "build:wasm": "node scripts/build-wasm.mjs",
     "vendor:check": "node scripts/vendor-tinyasr.mjs --check",
