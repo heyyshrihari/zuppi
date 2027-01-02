@@ -1,0 +1,11 @@
+[bindings.kotlin]
+package_name = "com.heyyshrihari.voicetoclipboard.engine.rust"
+cdylib_name = "tinyasr_native"
+android = true
+# Cleaner needs Android 13; the app closes the engine itself.
+android_cleaner = false
+generate_immutable_records = true
+
+[bindings.swift]
+module_name = "TinyAsrNative"
+generate_immutable_records = true

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The dark values of apps/client/src/tokens.css. Red is a live microphone, green is copied, amber needs attention. -->
+<resources>
+    <color name="canvas">#161719</color>
+    <color name="raised">#222427</color>
+    <color name="line">#35383D</color>
+    <color name="ink">#F2F3F5</color>
+    <color name="ink_soft">#A5A8B0</color>
+    <color name="on_ink">#17181B</color>
+    <color name="live">#FF5A4F</color>
+    <color name="on_live">#2B0503</color>
+    <color name="done">#52CF8D</color>
+    <color name="on_done">#05240F</color>
+    <color name="warn">#F2B544</color>
+    <color name="on_warn">#2B1B00</color>
+</resources>

@@ -1,0 +1,7 @@
+<!-- The bars of apps/client/public/icon.svg, inside the area that no launcher cuts off. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="1024" android:viewportHeight="1024">
+    <group android:scaleX="0.8" android:scaleY="0.8" android:pivotX="512" android:pivotY="512">
+        <path android:pathData="M272,482v60M392,402v220M632,402v220M752,482v60" android:strokeColor="@color/ink" android:strokeWidth="60" android:strokeLineCap="round" />
+        <path android:pathData="M512,302v420" android:strokeColor="@color/live" android:strokeWidth="60" android:strokeLineCap="round" />
+    </group>
+</vector>

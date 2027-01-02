@@ -76,6 +76,10 @@ While it is listening, the app keeps the screen on. If you close the lid or lock
 
 `pnpm dev:site` shows the download page (`apps/website`) at <http://localhost:5174>. Pushing to `main` publishes it; see [Maintaining](docs/MAINTAINING.md#website).
 
+## Android app
+
+A native app with a floating button over other apps is in development and not published yet. See [Android app](docs/ANDROID.md).
+
 ## Try the web version
 
 ```sh

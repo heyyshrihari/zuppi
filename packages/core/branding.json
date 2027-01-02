@@ -3,5 +3,6 @@
   "tagline": "Just Don’t Type.",
   "description": "Private voice dictation that copies accurate text to your clipboard.",
   "appId": "com.heyyshrihari.voicetoclipboard",
-  "homepage": "https://github.com/heyyshrihari/zuppi"
+  "homepage": "https://github.com/heyyshrihari/zuppi",
+  "website": "https://zuppi-gold.vercel.app"
 }

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- app_name and tagline come from packages/core/branding.json. -->
+<resources>
+    <!-- The floating button -->
+    <string name="bubble_resting">Start speaking</string>
+    <string name="bubble_listening">Listening. Tap to stop and copy.</string>
+    <string name="bubble_finishing">Finishing</string>
+    <string name="bubble_copied">Copied</string>
+    <string name="bubble_problem">Something needs your attention</string>
+    <string name="listening">Listening…</string>
+    <string name="stops_in">Stops in %1$d s</string>
+    <string name="copied_paste_anywhere">Copied. Paste anywhere.</string>
+    <string name="nothing_heard">I heard nothing. Try again.</string>
+    <string name="discard">Discard</string>
+    <string name="hide">Hide</string>
+    <string name="show">Show</string>
+    <string name="turn_off">Turn off</string>
+
+    <!-- Problems -->
+    <string name="problem_microphone_denied">The microphone is not allowed. Tap to change that.</string>
+    <string name="problem_microphone_busy">The microphone is not available. Another app or a call may be using it.</string>
+    <string name="problem_language_missing">This language is not on your phone. Tap to download it.</string>
+    <string name="problem_speech_model">The speech recognition could not start. Try again.</string>
+    <string name="problem_recognition">Something went wrong. Nothing was copied. Try again.</string>
+    <string name="problem_clipboard">The text could not be copied. Tap to try again.</string>
+
+    <!-- Notifications -->
+    <string name="channel">Floating button</string>
+    <string name="notification_ready">The button is ready. The microphone is off.</string>
+    <string name="notification_hidden">The button is hidden. The microphone is off.</string>
+    <string name="notification_listening">Listening</string>
+    <string name="return_title">Bring the button back?</string>
+    <string name="return_text">Your phone or the app was restarted. Tap to continue.</string>
+
+    <!-- The app -->
+    <string name="try_hint">Tap the button and say something.</string>
+    <string name="speak">Speak</string>
+    <string name="stop_and_copy">Stop and copy</string>
+    <string name="finishing">Finishing…</string>
+    <string name="copied">Copied</string>
+    <string name="floating_button">Floating button</string>
+    <string name="floating_button_on">Tap it in any app, speak, tap again, and paste.</string>
+    <string name="floating_button_off">Speak in any app, without opening this one.</string>
+    <string name="overlay_title">Allow the button over other apps</string>
+    <string name="overlay_text">This only shows the button. The app cannot see what is on your screen. Android opens its settings: choose %1$s there and switch it on.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="not_now">Not now</string>
+    <string name="microphone_title">Microphone access is off</string>
+    <string name="microphone_text">Allow it in the settings of your phone: Permissions, then Microphone.</string>
+    <string name="language">Language you speak</string>
+    <string name="language_download">%1$d MB, needed once</string>
+    <string name="language_downloading">Downloading, %1$d%%</string>
+    <string name="language_failed">The download did not finish. Tap to continue.</string>
+    <string name="language_ready">On your phone</string>
+    <string name="cancel">Cancel</string>
+    <string name="remove">Remove</string>
+    <string name="privacy_title">Your voice never leaves this phone</string>
+    <string name="privacy_text">No account, no tracking. The internet is only used to download a language you choose.</string>
+    <string name="source_code">Source code</string>
+    <string name="privacy">Privacy</string>
+</resources>

@@ -9,6 +9,7 @@ packages/asr      model registry, download and cache, worker protocol, worker, e
 apps/client       React UI, used by both products
 apps/desktop      Electron main process, preload scripts, native clipboard module, packaging
 rust/tinyasr-wasm wasm-bindgen adapter
+rust/tinyasr-native Kotlin and Swift bindings (UniFFI)
 rust/vendor       pinned TinyASR source
 ```
 

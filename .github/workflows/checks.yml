@@ -39,6 +39,28 @@ jobs:
       - run: pnpm build:web
       - run: pnpm build:site
 
+  android:
+    name: Android app
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .models
+          key: bundled-models-${{ hashFiles('packages/asr/src/registry.ts') }}
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;28.2.13676358" "platforms;android-37.1" "build-tools;36.0.0" > /dev/null
+      - run: cargo test --release --locked
+        working-directory: rust/tinyasr-native
+      - run: ./gradlew --console=plain testDebugUnitTest lintDebug assembleDebug assembleDebugAndroidTest
+        working-directory: apps/android
+
   desktop:
     name: Desktop app on ${{ matrix.os }}
     strategy:

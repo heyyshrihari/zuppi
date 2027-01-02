@@ -3,7 +3,18 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['**/dist/', '**/release/', '**/target/', 'packages/asr/wasm/', 'rust/', '.fixtures/', 'test-results/'] },
+  {
+    ignores: [
+      '**/dist/',
+      '**/release/',
+      '**/target/',
+      'packages/asr/wasm/',
+      'rust/',
+      'apps/android/',
+      '.fixtures/',
+      'test-results/',
+    ],
+  },
   js.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],

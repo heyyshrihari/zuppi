@@ -41,6 +41,7 @@ desktop.ini
 .claude/
 
 # Local working notes, not part of the project
+build-from-github/
 launch/
 HANDOFF.md
 zuppi_claude_code_implementation_prompt.md
